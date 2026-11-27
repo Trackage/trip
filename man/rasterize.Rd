@@ -5,12 +5,25 @@
 \alias{rasterize,trip,RasterLayer-method}
 \alias{rasterize,trip,missing-method}
 \title{Rasterize trip objects based on line-segment attributes.}
+\usage{
+\S4method{rasterize}{trip,missing}(x, y, grid = NULL, method = "pixellate", ...)
+
+\S4method{rasterize}{trip,RasterLayer}(x, y, field, fun = "pixellate", ...)
+}
 \arguments{
 \item{x}{\code{trip} object}
 
 \item{y}{Raster* object}
 
 \item{field}{attribute from which differences will be calculated, defaults to the time-stamp between trip locations}
+
+\item{grid}{grid to rasterize onto (\code{GridTopology} or Raster*), optional}
+
+\item{method}{rasterize method, \code{"pixellate"} (default) or \code{"density"}}
+
+\item{fun}{summary function applied to segment values}
+
+\item{...}{arguments passed to methods}
 }
 \value{
 RasterLayer

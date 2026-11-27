@@ -31,6 +31,14 @@ trip_raster <- function(x, grid = NULL, method = "pixellate",  ...) {
 #' @param x \code{trip} object
 #' @param y Raster* object
 #' @param field attribute from which differences will be calculated, defaults to the time-stamp between trip locations
+#' @param grid grid to rasterize onto (`GridTopology` or Raster*), optional
+#' @param method rasterize method, `"pixellate"` (default) or `"density"`
+#' @param fun summary function applied to segment values
+#' @param ... arguments passed to methods
+#' @usage
+#' \S4method{rasterize}{trip,missing}(x, y, grid = NULL, method = "pixellate", ...)
+#'
+#' \S4method{rasterize}{trip,RasterLayer}(x, y, field, fun = "pixellate", ...)
 #' @examples
 #'  d <- data.frame(x=1:10, y=rnorm(10), tms=Sys.time() + 1:10, id=gl(2, 5))
 #' tr <- trip(d, c("tms", "id"))
