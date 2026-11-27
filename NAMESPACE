@@ -57,33 +57,45 @@ import(methods)
 import(sp)
 importFrom(MASS,bandwidth.nrd)
 importFrom(crsmeta,crs_proj)
-importFrom(dplyr,group_by)
-importFrom(dplyr,mutate)
+importFrom(dplyr,
+  group_by,
+  mutate
+)
 importFrom(grDevices,hsv)
-importFrom(raster,raster)
-importFrom(raster,rasterize)
+importFrom(raster,
+  raster,
+  rasterize
+)
 importFrom(reproj,reproj)
 importFrom(rlang,.data)
-importFrom(sp,coordinates)
-importFrom(sp,recenter)
-importFrom(spatstat.explore,density.ppp)
-importFrom(spatstat.explore,density.psp)
-importFrom(spatstat.geom,"[.psp")
-importFrom(spatstat.geom,as.ppp)
-importFrom(spatstat.geom,as.psp)
-importFrom(spatstat.geom,lengths_psp)
-importFrom(spatstat.geom,owin)
-importFrom(spatstat.geom,pixellate)
-importFrom(spatstat.geom,pixellate.psp)
-importFrom(spatstat.geom,ppp)
-importFrom(spatstat.geom,psp)
-importFrom(spatstat.geom,superimpose)
-importFrom(stats,approxfun)
-importFrom(stats,density)
-importFrom(stats,dnorm)
-importFrom(stats,nlm)
-importFrom(stats,rgamma)
-importFrom(stats,rnorm)
-importFrom(stats,setNames)
+importFrom(sp,
+  coordinates,
+  recenter
+)
+importFrom(spatstat.explore,
+  density.ppp,
+  density.psp
+)
+importFrom(spatstat.geom,
+  "[.psp",
+  as.ppp,
+  as.psp,
+  lengths_psp,
+  owin,
+  pixellate,
+  pixellate.psp,
+  ppp,
+  psp,
+  superimpose
+)
+importFrom(stats,
+  approxfun,
+  density,
+  dnorm,
+  nlm,
+  rgamma,
+  rnorm,
+  setNames
+)
 importFrom(traipse,track_time)
 importFrom(utils,tail)

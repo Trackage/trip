@@ -34,3 +34,20 @@ test_that("distance gives comparable values", {
                       `443` = 12570.9, `444` = 12489.13)
                     )
 })
+
+test_that("paired distances work for non-consecutive points", {
+  ## five locations on the equator 9km apart, pairs span two steps (#55)
+  lon <- (0:4) * 9000 / 6378137 * 180 / pi
+  lat <- rep(0, 5)
+  i <- 1:3
+  j <- i + 2
+  d <- trackDistance(lon[i], lat[i], lon[j], lat[j], longlat = TRUE)
+  d1 <- vapply(i, function(k) trackDistance(lon[k], lat[k], lon[k + 2], lat[k + 2], longlat = TRUE), 1.0)
+  expect_equal(d, rep(18, 3), tolerance = 1e-6)
+  expect_equal(d, d1)
+
+  ## consecutive pairs agree with the matrix form
+  expect_equal(trackDistance(lon[-5], lat[-5], lon[-1], lat[-1], longlat = TRUE),
+               trackDistance(cbind(lon, lat), longlat = TRUE))
+  expect_equal(trackDistance(cbind(lon, lat), longlat = TRUE), rep(9, 4), tolerance = 1e-6)
+})

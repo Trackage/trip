@@ -10,6 +10,8 @@
 \alias{explode}
 \title{As ("trip", other-classes)}
 \usage{
+\S4method{coerce}{trip,SpatialLinesDataFrame}(from, to = "SpatialLinesDataFrame", strict = TRUE)
+
 \method{as.ppp}{trip}(X, ..., fatal)
 
 \method{as.psp}{trip}(x, ..., from, to)
@@ -19,6 +21,10 @@ as.track_xyt.trip(x, ..., from, to)
 explode(x, ...)
 }
 \arguments{
+\item{from}{see \code{\link[spatstat.geom]{as.psp}} for that method.}
+
+\item{to}{See \code{\link[spatstat.geom]{as.psp}}.}
+
 \item{X}{\code{trip} object.}
 
 \item{...}{reserved for future methods}
@@ -26,10 +32,6 @@ explode(x, ...)
 \item{fatal}{Logical value, see Details of \code{\link[spatstat.geom]{as.ppp}}}
 
 \item{x}{\code{trip} object}
-
-\item{from}{see \code{\link[spatstat.geom]{as.psp}} for that method.}
-
-\item{to}{See \code{\link[spatstat.geom]{as.psp}}.}
 }
 \value{
 ppp object

@@ -1,5 +1,15 @@
 # trip dev 1.10.0
 
+* Fixed `trackDistance()` for longitude/latitude input given as four vectors
+ (`x1, y1, x2, y2`) where the pairs are not consecutive points on a single path.
+ Since 1.6.0 only the last destination was used, so distances were wrong for any
+ other pairing. Distances for a trip or a matrix of coordinates are unchanged.
+ Thanks to @mherzogjr #55.
+
+* `speedfilter()` and `sda()` results may change for longitude/latitude data, as
+ the speeds spanning an intervening location were affected by the above. Projected
+ data was not affected.
+
 * Remove tests expecting silence. 
 
 * Fix situation where all date-times being NA resulted in 'Error: C stack usage  7975700 is too close to the limit'. 

@@ -78,8 +78,9 @@ trackDistance.default <- function(x1, y1, x2, y2, longlat=TRUE, prev = FALSE) {
   if (nx != length(y1) | nx != length(x2) | nx != length(y2))
     stop("arguments must have equal lengths")
   if (longlat) {
-    geodist::geodist(cbind(lon = c(x1, tail(x2, 1)), lat = c(y1, tail(y2, 1))),
-                     sequential = TRUE, paired = FALSE, measure = "geodesic")/1000
+    ## paired origin/destination, these are not necessarily consecutive (#55)
+    geodist::geodist(cbind(lon = x1, lat = y1), cbind(lon = x2, lat = y2),
+                     paired = TRUE, measure = "geodesic")/1000
   } else sqrt((x2 - x1) ^ 2 + (y2 - y1) ^ 2)
 }
 
