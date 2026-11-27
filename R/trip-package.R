@@ -7,12 +7,10 @@
 #' and between 'trip' and 'psp' and 'ppp' from 'spatstat'. Trip objects
 #' can be created from raw or grouped data frames, and from types in the 'sp',
 #' 'sf', 'amt', 'trackeR', and other packages.
-#' @name trip-package
-#' @docType package
 #' @importFrom grDevices hsv
 #' @importFrom stats approxfun density dnorm nlm
 #' @importFrom utils tail
-NULL
+"_PACKAGE"
 
 
 

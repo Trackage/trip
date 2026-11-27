@@ -26,8 +26,9 @@ chlorophyll.
 }
 \examples{
  oc.colors(10)
- library(lattice)
- trellis.par.set(oc.theme())
+ if (requireNamespace("lattice", quietly = TRUE)) {
+   lattice::trellis.par.set(oc.theme())
+ }
  d <- data.frame(x=1:10, y=rnorm(10), tms=Sys.time() + 1:10, id=gl(2, 5))
 tr <- trip(d)
 

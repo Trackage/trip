@@ -135,9 +135,9 @@ readPRV0 <- function(x) {
 #' @references
 #'
 #' The Argos data documentation was (ca. 2003) at
-#' http://www.argos-system.org/manual.  Specific details on the PRV
+#' www.argos-system.org/manual (no longer available).  Specific details on the PRV
 #' ("provide data") format were found in Chapter 4_4_8, originally at
-#' 'http://www.cls.fr/manuel/html/chap4/chap4_4_8.htm'.
+#' 'https://www.cls.fr/manuel/html/chap4/chap4_4_8.htm'.
 #' @keywords IO manip
 #' @export readArgos
 #' @examples

@@ -99,8 +99,8 @@ setClass("trip",
 #' These are not to be called by the user (or in some cases are just waiting
 #' for proper documentation to be written).
 #' @name trip-internal
-#' @aliases trip-internal .validTORdata .oc.col .single.trip.split .g2ow
-#' .gcdist.c .intpFun .tripRbind .distances .abdali
+#' @return Internal functions; return values are not documented for user use.
+#' @aliases trip-internal .validTORdata .oc.col .single.trip.split .g2ow .gcdist.c .intpFun .tripRbind .distances .abdali
 #' @keywords internal
 .validTORdata <- function(object) {
     if (!is(object@data, "data.frame"))

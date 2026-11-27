@@ -33,14 +33,7 @@
 #'
 #' See [Chapter 2 of the trip thesis](https://figshare.utas.edu.au/articles/thesis/The_tag_location_problem/23209538) for more details.
 #' @name trip-methods
-#' @aliases trip-methods trip trip,SpatialPointsDataFrame,ANY-method
-#' trip,SpatialPointsDataFrame,TimeOrderedRecords-method
-#' trip,ANY,TimeOrderedRecords-method trip,trip,ANY-method
-#' trip,grouped_df,ANY-method trip,data.frame,ANY-method trip,track_xyt,ANY-method
-#' trip,trackeRdata,ANY-method trip,mousetrap,ANY-method trip,sf,ANY-method
-#' trip,telemetry,ANY-method trip,list,ANY-method
-#' trip,trip,TimeOrderedRecords-method split,trip,ANY-method [,trip-method [,trip,ANY,ANY,ANY-method
-#' [[<-,trip,ANY,missing-method trip<-,data.frame,character-method
+#' @aliases trip-methods trip trip,SpatialPointsDataFrame,ANY-method trip,SpatialPointsDataFrame,TimeOrderedRecords-method trip,ANY,TimeOrderedRecords-method trip,trip,ANY-method trip,grouped_df,ANY-method trip,data.frame,ANY-method trip,track_xyt,ANY-method trip,trackeRdata,ANY-method trip,mousetrap,ANY-method trip,sf,ANY-method trip,telemetry,ANY-method trip,list,ANY-method trip,trip,TimeOrderedRecords-method split,trip,ANY-method [,trip-method [,trip,ANY,ANY,ANY-method [[<-,trip,ANY,missing-method trip<-,data.frame,character-method
 #' @param obj A data frame, a grouped data frame or a \code{\link[sp]{SpatialPointsDataFrame-class}}
 #' containing at least two columns with the DateTime and ID data as per \code{TORnames}.  See
 #' Details.
@@ -421,14 +414,22 @@ setReplaceMethod("[[",
                  })
 
 ## S3 versions
+#' @noRd
+#' @exportS3Method NULL
 dim.trip <- function(x) dim(as(x, "SpatialPointsDataFrame"))
 
+#' @noRd
+#' @exportS3Method NULL
 as.data.frame.trip <- function(x, ...) {
     as.data.frame(as(x, "SpatialPointsDataFrame"), ...)
 }
 
+#' @noRd
+#' @exportS3Method NULL
 names.trip <- function(x) names(as(x, "SpatialPointsDataFrame"))
 
+#' @noRd
+#' @exportS3Method NULL
 "names<-.trip" <- function(x, value) {
     names(x@data) <- value
     x@TOR.columns <- value
@@ -590,6 +591,8 @@ setMethod("summary", signature(object="trip"),
               obj
           })
 
+#' @noRd
+#' @exportS3Method NULL
 as.data.frame.summary.TORdata <- function(x, row.names = NULL, optional = FALSE, ...) {
         dsumm <- data.frame(tripID=x$tripID,
                         No.Records=x$nRecords,
@@ -641,6 +644,8 @@ print.summary.TORdata <- function(x, ...) {
 setMethod("show", signature(object="summary.TORdata"),
           function(object) print.summary.TORdata(object))
 
+#' @noRd
+#' @exportS3Method NULL
 print.trip <- function(x, ...) {
     xs <- summary(x)
     dsumm <- data.frame(tripID=xs$tripID,

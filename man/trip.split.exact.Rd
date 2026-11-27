@@ -26,6 +26,9 @@ as.trip.SpatialLinesDataFrame(from)
 
 \item{xy}{\code{trip} object}
 }
+\value{
+These functions return the same values as the functions that replace them, see \code{\link{cut.trip}} and \code{\link{as.Other}}.
+}
 \description{
 These functions will be declared defunct in a future release.
 }

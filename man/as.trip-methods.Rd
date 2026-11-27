@@ -39,7 +39,7 @@ Coercing objects to \code{trip} class
 \examples{
  d <- data.frame(x=1:10, y=rnorm(10), tms=Sys.time() + 1:10, id=gl(2, 5))
 tr <- trip(d)
-if (require(adehabitatLT)) {
+if (requireNamespace("adehabitatLT", quietly = TRUE)) {
     l <- as(tr, "ltraj")
     ltraj2trip(l)
     as.trip(l)

@@ -4,6 +4,7 @@
 #'
 #' @name as.Other
 #' @aliases  as.psp.trip as.track_xyt.trip as.ppp as.psp
+#' @usage NULL
 # section Methods:
 #
 # ##\describe{

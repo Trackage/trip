@@ -26,6 +26,9 @@
 
 .g2ow(x)
 }
+\value{
+Internal functions; return values are not documented for user use.
+}
 \description{
 Internal trip functions
 }

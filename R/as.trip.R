@@ -4,8 +4,7 @@
 #' Coercing objects to \code{trip} class
 #'
 #' @name as.trip
-#' @aliases as.trip-methods as.trip as.trip,ltraj-method ltraj2trip
-#' coerce,trip,ltraj-method as.trip,track_xyt-method
+#' @aliases as.trip-methods as.trip as.trip,ltraj-method ltraj2trip coerce,trip,ltraj-method as.trip,track_xyt-method
 #' @docType methods
 #' @param x, ltr ltraj object
 #' @param \dots Arguments passed to other methods. Ignored for \code{ltraj}
@@ -23,7 +22,7 @@
 #' @examples
 #'  d <- data.frame(x=1:10, y=rnorm(10), tms=Sys.time() + 1:10, id=gl(2, 5))
 #' tr <- trip(d)
-#' if (require(adehabitatLT)) {
+#' if (requireNamespace("adehabitatLT", quietly = TRUE)) {
 #'     l <- as(tr, "ltraj")
 #'     ltraj2trip(l)
 #'     as.trip(l)

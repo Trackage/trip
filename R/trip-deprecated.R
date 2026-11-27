@@ -3,8 +3,8 @@
 #' These functions will be declared defunct in a future release.
 #' 
 #' @name trip.split.exact
-#' @aliases trip-deprecated trip.split.exact as.trip.SpatialLinesDataFrame
-#' tripTransform as.ltraj.trip
+#' @return These functions return the same values as the functions that replace them, see \code{\link{cut.trip}} and \code{\link{as.Other}}.
+#' @aliases trip-deprecated trip.split.exact as.trip.SpatialLinesDataFrame tripTransform as.ltraj.trip
 #' @param x see \code{\link{cut.trip}}
 #' @param dates see \code{\link{cut.trip}}
 #' @param from trip object

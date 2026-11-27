@@ -10,8 +10,6 @@
 \alias{explode}
 \title{As ("trip", other-classes)}
 \usage{
-\S4method{coerce}{trip,SpatialLinesDataFrame}(from, to = "SpatialLinesDataFrame", strict = TRUE)
-
 \method{as.ppp}{trip}(X, ..., fatal)
 
 \method{as.psp}{trip}(x, ..., from, to)
