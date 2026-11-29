@@ -1,0 +1,294 @@
+# Tools for animal track data
+
+The trip package provides facilities to access and manipulate
+spatial-temporal data organized for tracking movements. Data with
+locations, date-times, and grouping IDs for trips are formally declared
+using the
+[`trip()`](https://trackage.github.io/trip/reference/trip-methods.md)
+function and enables easy calculation of step distance and angle and
+grouped summaries of trip duration and length.
+
+Conversion from and to many disparate formats is a key focus, and data
+may be treated as points-in-time or as line segments with a start/end
+time property. There are functions for simple speed-distance-angle
+filtering determining time-spent in area and creating line or point
+plots with standard R spatial tools and graphics.
+
+## Reading data
+
+Track data may be read from various Argos formats with
+[`readArgos()`](https://trackage.github.io/trip/reference/readArgos.md)
+or
+[`readDiag()`](https://trackage.github.io/trip/reference/readArgos.md),
+from generic data frame or spatial- data frames, and many types of
+objects from other tracking packages are supported.
+
+## Converting data
+
+Trip objects can be imported directly from types defined in packages
+`adehabitatLT`, `amt`, `ctmm`, `eyetrackeRdata`, `mousetrap`, `sf`, and
+`sp`. When these formats do not have time or trip-grouping values they
+may be declared by name. A generic data frame may be converted to trip
+by organizing the x, y, time, ID columns in order, or by a combination
+of row grouping with x, y, time columns. All other data are retained in
+the obvious way.
+
+Trip objects can be used to create other data types defined by
+`adehabitatLT`, `amt`, `sf`, `sp`, `spatstat`, and this is possible for
+conversion to point types or line types. For example,
+`as(trip, "SpatialLinesDataFrame")` creates a single multi-line for each
+trip, with start and end time properties. The `explode(trip)` function
+breaks a trip into individual line segments for every pair of
+coordinates, and `as(trip, "SpatialPointsDataFrame")` will create a
+standard sp points data frame. There are similar facilities for `sf`
+types, and for the `spatstat` types point pattern `as.ppp(trip)` or line
+segments `as.psp(trip)`.
+
+Trips can be exported to Google Earth and explored using the continuous
+time slider with the
+[`write_track_kml()`](https://trackage.github.io/trip/reference/write_track_kml.md)
+function.
+
+## Validating data
+
+The
+[`trip()`](https://trackage.github.io/trip/reference/trip-methods.md)
+function performs a significant series of data validation, to ensure
+that basic sense prevails. The function will always proceed to give a
+valid trip object, and simply warn about which problems had to be
+overcome. These validation checks can be used to discover what is wrong
+with a particular set of data, and in time we hope this to become much
+more powerful and transparent.
+
+## Transforming and merging data
+
+Trip objects can be reproject directly with the `spTransform` function
+in the usual way, and functions that are coordinate system aware such as
+[`raster::extract`](https://rspatial.github.io/terra/reference/extract.html)
+will automatically reproject the coordinates behind the scenes. We are
+developing more sophisticated [point-in-time data
+extraction](https://github.com/AustralianAntarcticDivision/raadtools)
+routines and [auto-reprojecting map
+plotting](https://github.com/AustralianAntarcticDivision/SOmap)
+functions in related projects.
+
+## Simple data filtering and time-spent gridding
+
+Some simple data summary methods have gone out of favour or been
+ignored, and trip provides direct access to the
+[`speedfilter()`](https://trackage.github.io/trip/reference/speedfilter.md),
+[`sda()`](https://trackage.github.io/trip/reference/sda.md) and
+[`rasterize()`](https://trackage.github.io/trip/reference/rasterize.md)
+functions for straightforward data filtering on maximum speed, minimum
+angle/distance, and time-spent-in-area gridding.
+
+There is a
+[`homedist()`](https://trackage.github.io/trip/reference/homedist.md)
+function to calculate the maximum distance from each trip’s starting
+point, and various old-school functions. Some of these will be improved
+and better exposed in time.
+
+See
+[`vignette("trip")`](https://trackage.github.io/trip/articles/trip.md)
+for more.
+
+Let us know what you think via
+[Issues](https://github.com/Trackage/trip/issues).
+
+## Installing
+
+The package is easily installed from CRAN in R.
+
+``` r
+
+install.packages("trip")
+```
+
+## Install dev version
+
+To install the development package from Github:
+
+``` r
+
+remotes::install_github("Trackage/trip")
+```
+
+# Development
+
+- we should start again with the wk package
+- trip should work with sf or sp, there’s really no need to distinguish
+  these
+- ability to treat all line segments as continuous, as `cut.trip` can
+  for rasterizing, possibly needs a second-level ID grouping
+- separate out reading functionality to
+  [rgos](https://github.com/Trackage/rgos)
+- separate out algorithm functions into a generic package that other
+  tracking packages could use (distance, speed, angle filtering,
+  rasterizing, time spent, interpolation etc.)
+- Better summary tools, the SGAT (and tripEstimation) packages have
+  functions for dealing with spatial track summaries that are atomized
+  to the level of each time step.
+- More conversion tools between formats
+- Validation must include a detailed report object of where the problems
+  are, and how to filter/fix/flush them.
+
+Trip would be better implemented on top of the ideas in [the silicate
+package](https://github.com/hypertidy/silicate/), rather than the
+twilight zone between MULTIPOINTs and LINESTRINGs as it is now. Since
+this was first written we now have some good spatial development
+packages in wk, geos, vapour, and traipse. At some point this will good
+a decent revisit.
+
+Please me know what you think via
+[Issues](https://github.com/Trackage/trip/issues).
+
+## Code of Conduct
+
+Please note that the trip project is released with a [Contributor Code
+of
+Conduct](https://contributor-covenant.org/version/2/0/CODE_OF_CONDUCT.html).
+By contributing to this project, you agree to abide by its terms.
+
+# Package index
+
+## Trip objects
+
+Create and access trip objects.
+
+- [`trip-package`](https://trackage.github.io/trip/reference/trip-package.md)
+  : trip.
+
+- [`trip-class`](https://trackage.github.io/trip/reference/trip-class.md)
+  [`lines,trip-method`](https://trackage.github.io/trip/reference/trip-class.md)
+  [`plot,trip,missing-method`](https://trackage.github.io/trip/reference/trip-class.md)
+  [`show,trip-method`](https://trackage.github.io/trip/reference/trip-class.md)
+  [`show,summary.TORdata-method`](https://trackage.github.io/trip/reference/trip-class.md)
+  [`summary,trip-method`](https://trackage.github.io/trip/reference/trip-class.md)
+  [`subset,trip-method`](https://trackage.github.io/trip/reference/trip-class.md)
+  : A class for sets of animal trips (track data).
+
+- [`trip()`](https://trackage.github.io/trip/reference/trip-methods.md)
+  [`` `trip<-`() ``](https://trackage.github.io/trip/reference/trip-methods.md)
+  [`split(`*`<trip>`*`,`*`<ANY>`*`)`](https://trackage.github.io/trip/reference/trip-methods.md)
+  [`` `[`( ``*`<trip>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://trackage.github.io/trip/reference/trip-methods.md)
+  :
+
+  Function to handle animal track data, organized as `trip` objects
+
+- [`TimeOrderedRecords-class`](https://trackage.github.io/trip/reference/TimeOrderedRecords-class.md)
+  : A class for the identifiers of DateTime and ID records in spatial
+  data.
+
+- [`TimeOrderedRecords()`](https://trackage.github.io/trip/reference/TimeOrderedRecords.md)
+  : TimeOrderedRecords
+
+- [`getTORnames()`](https://trackage.github.io/trip/reference/trip-accessors.md)
+  [`getTimeID()`](https://trackage.github.io/trip/reference/trip-accessors.md)
+  [`print(`*`<summary.TORdata>`*`)`](https://trackage.github.io/trip/reference/trip-accessors.md)
+  : Functions to retrieve DateTime and ID data from within (Spatial)
+  data frames.
+
+## Coercion
+
+Convert to and from other track and spatial classes.
+
+- [`as.trip()`](https://trackage.github.io/trip/reference/as.trip-methods.md)
+  [`ltraj2trip()`](https://trackage.github.io/trip/reference/as.trip-methods.md)
+  :
+
+  Coercion from other classes to `trip` objects
+
+- [`as.ppp(`*`<trip>`*`)`](https://trackage.github.io/trip/reference/as.Other.md)
+  [`as.psp(`*`<trip>`*`)`](https://trackage.github.io/trip/reference/as.Other.md)
+  [`as.track_xyt.trip()`](https://trackage.github.io/trip/reference/as.Other.md)
+  [`explode()`](https://trackage.github.io/trip/reference/as.Other.md) :
+  As ("trip", other-classes)
+
+- [`reproj(`*`<trip>`*`)`](https://trackage.github.io/trip/reference/reproj.md)
+  : Reprojection
+
+## Reading and writing
+
+- [`readArgos()`](https://trackage.github.io/trip/reference/readArgos.md)
+  [`readDiag()`](https://trackage.github.io/trip/reference/readArgos.md)
+  : Read Argos "DAT" or "DIAG" files
+- [`write_track_kml()`](https://trackage.github.io/trip/reference/write_track_kml.md)
+  : Create a time-continuous KML file
+
+## Cleaning and filtering
+
+Order, repair and filter tracks.
+
+- [`forceCompliance()`](https://trackage.github.io/trip/reference/forceCompliance.md)
+  : Function to ensure dates and times are in order with trip ID
+- [`adjust.duplicateTimes()`](https://trackage.github.io/trip/reference/adjust.duplicateTimes.md)
+  : Adjust duplicate DateTime values
+- [`sepIdGaps()`](https://trackage.github.io/trip/reference/sepIdGaps.md)
+  : Separate a set of IDs based on gaps
+- [`speedfilter()`](https://trackage.github.io/trip/reference/speedfilter.md)
+  : Filter track data for speed
+- [`sda()`](https://trackage.github.io/trip/reference/sda.md) : Filter
+  track for speed, distance and angle.
+- [`argos.sigma()`](https://trackage.github.io/trip/reference/argos.sigma.md)
+  : Assign numeric values for Argos "class"
+
+## Track metrics
+
+- [`trackAngle()`](https://trackage.github.io/trip/reference/trackAngle.md)
+  : Determine internal angles along a track
+- [`trackDistance()`](https://trackage.github.io/trip/reference/trackDistance.md)
+  : Determine distances along a track
+- [`homedist()`](https://trackage.github.io/trip/reference/homedist.md)
+  : Calculate maximum distance from 'home' for each trip
+- [`interp_equal()`](https://trackage.github.io/trip/reference/interp_equal.md)
+  : Track intermediate points
+
+## Time spent gridding
+
+Summarise time spent on a grid.
+
+- [`tripGrid()`](https://trackage.github.io/trip/reference/tripGrid.md)
+  : Generate a grid of time spent by line-to-cell gridding
+- [`tripGrid.interp()`](https://trackage.github.io/trip/reference/tripGrid.interp.md)
+  [`kdePoints()`](https://trackage.github.io/trip/reference/tripGrid.interp.md)
+  [`countPoints()`](https://trackage.github.io/trip/reference/tripGrid.interp.md)
+  : Generate a grid of time spent using approximate methods
+- [`rasterize(`*`<trip>`*`,`*`<missing>`*`)`](https://trackage.github.io/trip/reference/rasterize.md)
+  [`rasterize(`*`<trip>`*`,`*`<RasterLayer>`*`)`](https://trackage.github.io/trip/reference/rasterize.md)
+  : Rasterize trip objects based on line-segment attributes.
+- [`makeGridTopology()`](https://trackage.github.io/trip/reference/makeGridTopology.md)
+  : Generate a GridTopology from a Spatial object
+- [`cut(`*`<trip>`*`)`](https://trackage.github.io/trip/reference/cut.trip.md)
+  : Split trip events into exact time-based boundaries.
+
+## Colours and data
+
+- [`oc.theme()`](https://trackage.github.io/trip/reference/oc.theme.md)
+  [`oc.colors()`](https://trackage.github.io/trip/reference/oc.theme.md)
+  : SeaWiFS ocean colour colours
+- [`walrus818`](https://trackage.github.io/trip/reference/walrus818.md)
+  : Walrus tracking data set.
+- [`world_north`](https://trackage.github.io/trip/reference/world_north.md)
+  : World north polygons
+
+## Deprecated and internal
+
+- [`as.SpatialLinesDataFrame.trip()`](https://trackage.github.io/trip/reference/trip.split.exact.md)
+  [`trip.split.exact()`](https://trackage.github.io/trip/reference/trip.split.exact.md)
+  [`as.ltraj.trip()`](https://trackage.github.io/trip/reference/trip.split.exact.md)
+  [`as.trip.SpatialLinesDataFrame()`](https://trackage.github.io/trip/reference/trip.split.exact.md)
+  : Deprecated functions in trip
+- [`.validTORdata()`](https://trackage.github.io/trip/reference/trip-internal.md)
+  [`.intpFun()`](https://trackage.github.io/trip/reference/trip-internal.md)
+  [`.abdali()`](https://trackage.github.io/trip/reference/trip-internal.md)
+  [`.oc.col`](https://trackage.github.io/trip/reference/trip-internal.md)
+  [`.distances()`](https://trackage.github.io/trip/reference/trip-internal.md)
+  [`.g2ow()`](https://trackage.github.io/trip/reference/trip-internal.md)
+  : Internal trip Functions
+
+# Articles
+
+### All vignettes
+
+- [trip-rationale](https://trackage.github.io/trip/articles/trip-rationale.md):
+- [The trip package](https://trackage.github.io/trip/articles/trip.md):

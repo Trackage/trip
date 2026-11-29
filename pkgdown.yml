@@ -4,4 +4,7 @@ pkgdown_sha: ~
 articles:
   trip-rationale: trip-rationale.html
   trip: trip.html
-last_built: 2026-11-29T08:09Z
+last_built: 2026-11-29T08:58Z
+urls:
+  reference: https://trackage.github.io/trip/reference
+  article: https://trackage.github.io/trip/articles
