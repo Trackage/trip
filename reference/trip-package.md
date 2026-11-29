@@ -12,6 +12,8 @@ types in the 'sp', 'sf', 'amt', 'trackeR', and other packages.
 
 Useful links:
 
+- <https://trackage.github.io/trip/>
+
 - <https://github.com/Trackage/trip>
 
 - Report bugs at <https://github.com/Trackage/trip/issues>

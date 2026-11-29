@@ -46,8 +46,8 @@ summary(tr)
     ## 
     ## Object of class trip
     ##   tripID ("id") No.Records   startTime ("tms")     endTime ("tms") tripDuration
-    ## 1             1          5 2026-11-29 08:59:28 2026-11-29 08:59:32       4 secs
-    ## 2             2          5 2026-11-29 08:59:33 2026-11-29 08:59:37       4 secs
+    ## 1             1          5 2026-11-29 10:29:36 2026-11-29 10:29:40       4 secs
+    ## 2             2          5 2026-11-29 10:29:41 2026-11-29 10:29:45       4 secs
     ##   tripDistance meanSpeed maxSpeed
     ## 1     954.2330  858809.7  1144265
     ## 2     776.1329  698519.6  1248408
@@ -66,12 +66,12 @@ summary(tr)
     ## Number of points: 10
     ## Data attributes:
     ##       tms                      id   
-    ##  Min.   :2026-11-29 08:59:28   1:5  
-    ##  1st Qu.:2026-11-29 08:59:30   2:5  
-    ##  Median :2026-11-29 08:59:33        
-    ##  Mean   :2026-11-29 08:59:33        
-    ##  3rd Qu.:2026-11-29 08:59:35        
-    ##  Max.   :2026-11-29 08:59:37
+    ##  Min.   :2026-11-29 10:29:36   1:5  
+    ##  1st Qu.:2026-11-29 10:29:38   2:5  
+    ##  Median :2026-11-29 10:29:40        
+    ##  Mean   :2026-11-29 10:29:40        
+    ##  3rd Qu.:2026-11-29 10:29:43        
+    ##  Max.   :2026-11-29 10:29:45
 
 (There may be only one group, but we have to be explicit, with a column
 that identifies at least one group).

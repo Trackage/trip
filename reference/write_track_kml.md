@@ -86,6 +86,6 @@ form.
 ``` r
 kfile <- write_track_kml(walrus818[seq(1, 1000, by = 5), ])
 print(kfile)
-#> [1] "/tmp/RtmpeIij2X/file1cc23b1a153f.kmz"
+#> [1] "/tmp/Rtmp36tylj/file1daf6f2ce74c.kmz"
 unlink(kfile)
 ```

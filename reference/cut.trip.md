@@ -68,8 +68,8 @@ cut(tr, "200 sec")
 #> 
 #> Object of class trip
 #>   tripID ("id") No.Records  startTime ("time")    endTime ("time")
-#> 1             1         22 2026-11-29 08:59:15 2026-11-29 09:05:55
-#> 2             2          5 2026-11-29 09:00:45 2026-11-29 09:02:35
+#> 1             1         22 2026-11-29 10:29:20 2026-11-29 10:36:00
+#> 2             2          5 2026-11-29 10:30:50 2026-11-29 10:32:40
 #>    tripDuration
 #> 1 6.666667 mins
 #> 2 1.833333 mins
@@ -83,8 +83,8 @@ cut(tr, "200 sec")
 #> 
 #> Object of class trip
 #>   tripID ("id") No.Records  startTime ("time")    endTime ("time")
-#> 1             1         12 2026-11-29 09:05:55 2026-11-29 09:09:15
-#> 2             2          9 2026-11-29 09:02:35 2026-11-29 09:05:55
+#> 1             1         12 2026-11-29 10:36:00 2026-11-29 10:39:20
+#> 2             2          9 2026-11-29 10:32:40 2026-11-29 10:36:00
 #>    tripDuration
 #> 1 3.333333 mins
 #> 2 3.333333 mins
@@ -98,8 +98,8 @@ cut(tr, "200 sec")
 #> 
 #> Object of class trip
 #>   tripID ("id") No.Records  startTime ("time")    endTime ("time")
-#> 1             1         12 2026-11-29 09:09:15 2026-11-29 09:12:35
-#> 2             2          9 2026-11-29 09:05:55 2026-11-29 09:09:15
+#> 1             1         12 2026-11-29 10:39:20 2026-11-29 10:42:40
+#> 2             2          9 2026-11-29 10:36:00 2026-11-29 10:39:20
 #>    tripDuration
 #> 1 3.333333 mins
 #> 2 3.333333 mins
@@ -113,8 +113,8 @@ cut(tr, "200 sec")
 #> 
 #> Object of class trip
 #>   tripID ("id") No.Records  startTime ("time")    endTime ("time")
-#> 1             1         12 2026-11-29 09:12:35 2026-11-29 09:15:55
-#> 2             2          9 2026-11-29 09:09:15 2026-11-29 09:12:35
+#> 1             1         12 2026-11-29 10:42:40 2026-11-29 10:46:00
+#> 2             2          9 2026-11-29 10:39:20 2026-11-29 10:42:40
 #>    tripDuration
 #> 1 3.333333 mins
 #> 2 3.333333 mins
@@ -128,7 +128,7 @@ cut(tr, "200 sec")
 #> 
 #> Object of class trip
 #>   tripID ("id") No.Records  startTime ("time")    endTime ("time")
-#> 1             2          9 2026-11-29 09:12:35 2026-11-29 09:15:55
+#> 1             2          9 2026-11-29 10:42:40 2026-11-29 10:46:00
 #>    tripDuration
 #> 1 3.333333 mins
 #> 
@@ -141,7 +141,7 @@ cut(tr, "200 sec")
 #> 
 #> Object of class trip
 #>   tripID ("id") No.Records  startTime ("time")    endTime ("time")
-#> 1             2          9 2026-11-29 09:15:55 2026-11-29 09:19:15
+#> 1             2          9 2026-11-29 10:46:00 2026-11-29 10:49:20
 #>    tripDuration
 #> 1 3.333333 mins
 #> 
@@ -154,7 +154,7 @@ cut(tr, "200 sec")
 #> 
 #> Object of class trip
 #>   tripID ("id") No.Records  startTime ("time")    endTime ("time")
-#> 1             2          9 2026-11-29 09:19:15 2026-11-29 09:22:35
+#> 1             2          9 2026-11-29 10:49:20 2026-11-29 10:52:40
 #>    tripDuration
 #> 1 3.333333 mins
 #> 
