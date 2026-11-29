@@ -7,7 +7,7 @@ bibentry(
   author=person(c("Michael", "Damien"),"Sumner",role="aut"),
   year="2011",
   school="University of Tasmania",
-  url = "https://figshare.utas.edu.au/articles/thesis/The_tag_location_problem/23209538"
+  url = "https://doi.org/10.25959/23209538"
 )
 
 bibentry(
