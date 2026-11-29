@@ -1,3 +1,72 @@
 url: https://trackage.github.io/trip/
+
 template:
   bootstrap: 5
+  bootswatch: flatly
+  bslib:
+    primary: "#1b6ca8"
+    font_scale: 1.0
+    base_font: {google: "Source Sans 3"}
+    heading_font: {google: "Source Sans 3"}
+    code_font: {google: "Fira Code"}
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github, lightswitch]
+
+development:
+  mode: auto
+
+reference:
+  - title: Trip objects
+    desc: Create and access trip objects.
+    contents:
+      - trip-package
+      - trip-class
+      - trip-methods
+      - TimeOrderedRecords-class
+      - TimeOrderedRecords
+      - trip-accessors
+  - title: Coercion
+    desc: Convert to and from other track and spatial classes.
+    contents:
+      - as.trip-methods
+      - as.Other
+      - reproj
+  - title: Reading and writing
+    contents:
+      - readArgos
+      - write_track_kml
+  - title: Cleaning and filtering
+    desc: Order, repair and filter tracks.
+    contents:
+      - forceCompliance
+      - adjust.duplicateTimes
+      - sepIdGaps
+      - speedfilter
+      - sda
+      - argos.sigma
+  - title: Track metrics
+    contents:
+      - trackAngle
+      - trackDistance
+      - homedist
+      - interp_equal
+  - title: Time spent gridding
+    desc: Summarise time spent on a grid.
+    contents:
+      - tripGrid
+      - tripGrid.interp
+      - rasterize
+      - makeGridTopology
+      - cut.trip
+  - title: Colours and data
+    contents:
+      - oc.theme
+      - walrus818
+      - world_north
+  - title: Deprecated and internal
+    contents:
+      - trip.split.exact
+      - trip-internal
