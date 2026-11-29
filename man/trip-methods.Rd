@@ -92,7 +92,7 @@ turned into a trip with
 \verb{trip(AATAMS1 \%>\% dplyr::select(longitude, latitude, timestamp, tag.ID, everything())}
 In time we can add support for all kinds of variants, detected by the names and contents.
 
-See \href{https://doi.org/10.25959/23209538}{Chapter 2 of the trip thesis} for more details.
+See Chapter 2 of the trip thesis, \doi{10.25959/23209538}, for more details.
 }
 \section{Methods}{
 

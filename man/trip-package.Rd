@@ -16,6 +16,7 @@ can be created from raw or grouped data frames, and from types in the 'sp',
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://trackage.github.io/trip/}
   \item \url{https://github.com/Trackage/trip}
   \item Report bugs at \url{https://github.com/Trackage/trip/issues}
 }

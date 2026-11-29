@@ -31,7 +31,7 @@
 #' In time we can add support for all kinds of variants, detected by the names and contents.
 #'
 #'
-#' See [Chapter 2 of the trip thesis](https://doi.org/10.25959/23209538) for more details.
+#' See Chapter 2 of the trip thesis, \doi{10.25959/23209538}, for more details.
 #' @name trip-methods
 #' @aliases trip-methods trip trip,SpatialPointsDataFrame,ANY-method trip,SpatialPointsDataFrame,TimeOrderedRecords-method trip,ANY,TimeOrderedRecords-method trip,trip,ANY-method trip,grouped_df,ANY-method trip,data.frame,ANY-method trip,track_xyt,ANY-method trip,trackeRdata,ANY-method trip,mousetrap,ANY-method trip,sf,ANY-method trip,telemetry,ANY-method trip,list,ANY-method trip,trip,TimeOrderedRecords-method split,trip,ANY-method [,trip-method [,trip,ANY,ANY,ANY-method [[<-,trip,ANY,missing-method trip<-,data.frame,character-method
 #' @param obj A data frame, a grouped data frame or a \code{\link[sp]{SpatialPointsDataFrame-class}}
