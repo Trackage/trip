@@ -6,7 +6,7 @@
 \alias{rasterize,trip,missing-method}
 \title{Rasterize trip objects based on line-segment attributes.}
 \usage{
-\S4method{rasterize}{trip,missing}(x, y, grid = NULL, method = "pixellate", ...)
+\S4method{rasterize}{trip,missing}(x, grid = NULL, method = "pixellate", ...)
 
 \S4method{rasterize}{trip,RasterLayer}(x, y, field, fun = "pixellate", ...)
 }

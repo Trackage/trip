@@ -1,5 +1,6 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
+
 <!-- badges: start -->
 
 [![R build
@@ -108,22 +109,22 @@ remotes::install_github("Trackage/trip")
 
 # Development
 
--   we should start again with the wk package
--   trip should work with sf or sp, there’s really no need to
-    distinguish these
--   ability to treat all line segments as continuous, as `cut.trip` can
-    for rasterizing, possibly needs a second-level ID grouping
--   separate out reading functionality to
-    [rgos](https://github.com/Trackage/rgos)
--   separate out algorithm functions into a generic package that other
-    tracking packages could use (distance, speed, angle filtering,
-    rasterizing, time spent, interpolation etc.)
--   Better summary tools, the SGAT (and tripEstimation) packages have
-    functions for dealing with spatial track summaries that are atomized
-    to the level of each time step.
--   More conversion tools between formats
--   Validation must include a detailed report object of where the
-    problems are, and how to filter/fix/flush them.
+- we should start again with the wk package
+- trip should work with sf or sp, there’s really no need to distinguish
+  these
+- ability to treat all line segments as continuous, as `cut.trip` can
+  for rasterizing, possibly needs a second-level ID grouping
+- separate out reading functionality to
+  [rgos](https://github.com/Trackage/rgos)
+- separate out algorithm functions into a generic package that other
+  tracking packages could use (distance, speed, angle filtering,
+  rasterizing, time spent, interpolation etc.)
+- Better summary tools, the SGAT (and tripEstimation) packages have
+  functions for dealing with spatial track summaries that are atomized
+  to the level of each time step.
+- More conversion tools between formats
+- Validation must include a detailed report object of where the problems
+  are, and how to filter/fix/flush them.
 
 Trip would be better implemented on top of the ideas in [the silicate
 package](https://github.com/hypertidy/silicate/), rather than the

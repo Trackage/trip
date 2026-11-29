@@ -6,7 +6,10 @@
 #' @name as.trip
 #' @aliases as.trip-methods as.trip as.trip,ltraj-method ltraj2trip coerce,trip,ltraj-method as.trip,track_xyt-method
 #' @docType methods
-#' @param x, ltr ltraj object
+#' @param x,ltr ltraj object
+#' @usage as.trip(x, ...)
+#'
+#' ltraj2trip(ltr)
 #' @param \dots Arguments passed to other methods. Ignored for \code{ltraj}
 #' method.
 #' @return S4 trip object

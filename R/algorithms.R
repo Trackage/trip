@@ -115,7 +115,7 @@ sepIdGaps <- function(id, gapdata, minGap=3600 * 24 * 7) {
 #' tg$x <- tg$x - diff(tg$x[1:2]) / 2
 #' tg$y <- tg$y - diff(tg$y[1:2]) / 2
 #'
-#' op <- par(mfcol=c(4, 1))
+#' op <- par(mfcol=c(4, 1), mar=c(2, 2, 2, 1))
 #' for (i in 1:length(trip.list)) {
 #'   plot(sp::coordinates(tr), pch=16, cex=0.7)
 #'   title(names(trip.list)[i], cex.main=0.9)
@@ -139,7 +139,7 @@ sepIdGaps <- function(id, gapdata, minGap=3600 * 24 * 7) {
 #' tg$x <- tg$x - diff(tg$x[1:2]) / 2
 #' tg$y <- tg$y - diff(tg$y[1:2]) / 2
 #'
-#' op <- par(mfcol=c(4, 1))
+#' op <- par(mfcol=c(4, 1), mar=c(2, 2, 2, 1))
 #' for (i in 1:length(trip.list)) {
 #'   plot(sp::coordinates(tr), pch=16, cex=0.7)
 #'   title(names(trip.list)[i], cex.main=0.9)

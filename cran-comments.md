@@ -1,6 +1,6 @@
-## trip 1.10.0
+## trip 1.10.1
 
-Fixed failing tests, thanks CRAN!
+Fixed notes on CRAN, and a bug fix. 
 
 ## Test environments
 

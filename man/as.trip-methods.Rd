@@ -11,9 +11,11 @@
 \title{Coercion from other classes to \code{trip} objects}
 \usage{
 as.trip(x, ...)
+
+ltraj2trip(ltr)
 }
 \arguments{
-\item{x, }{ltr ltraj object}
+\item{x, ltr}{ltraj object}
 
 \item{\dots}{Arguments passed to other methods. Ignored for \code{ltraj}
 method.}

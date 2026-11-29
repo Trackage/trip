@@ -36,7 +36,7 @@ trip_raster <- function(x, grid = NULL, method = "pixellate",  ...) {
 #' @param fun summary function applied to segment values
 #' @param ... arguments passed to methods
 #' @usage
-#' \S4method{rasterize}{trip,missing}(x, y, grid = NULL, method = "pixellate", ...)
+#' \S4method{rasterize}{trip,missing}(x, grid = NULL, method = "pixellate", ...)
 #'
 #' \S4method{rasterize}{trip,RasterLayer}(x, y, field, fun = "pixellate", ...)
 #' @examples

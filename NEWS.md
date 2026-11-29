@@ -1,4 +1,4 @@
-# trip dev 1.10.0
+# trip 1.10.1
 
 * Fixed `trackDistance()` for longitude/latitude input given as four vectors
  (`x1, y1, x2, y2`) where the pairs are not consecutive points on a single path.
@@ -14,6 +14,18 @@
 
 * Fix situation where all date-times being NA resulted in 'Error: C stack usage  7975700 is too close to the limit'. 
 
+* Fixed CRAN notes: tests now use `levels`, `dim` and `dimnames` in `structure()`
+ rather than the deprecated special names, and `rasterize()` now has a `\usage`
+ section with all arguments documented.
+
+* Fixed documentation of `as.Other` (undocumented `strict` argument and an
+ unmatched `coerce` usage entry).
+
+* Examples using suggested packages (adehabitatLT, lubridate, lattice) are now
+ guarded with `requireNamespace()`.
+
+* Added missing `\value` documentation for `trip-internal` and `trip.split.exact`,
+ updated URLs to https, and updated roxygen2 tags (`@aliases`, `"_PACKAGE"`).
 
 # trip 1.9.0
 
